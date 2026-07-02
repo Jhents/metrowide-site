@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrowide Commodities Corporation — Your Partner in Safety</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg: #0D1720;
+  --bg-elev: #142330;
+  --bg-elev-2: #1B2E3D;
+  --line: rgba(237,243,246,0.09);
+  --line-strong: rgba(237,243,246,0.16);
+  --amber: #FFB81C;
+  --amber-dim: rgba(255,184,28,0.14);
+  --teal: #2FD9C4;
+  --teal-dim: rgba(47,217,196,0.14);
+  --text: #EDF3F6;
+  --text-muted: #90A4B2;
+  --text-faint: #5C7080;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+.wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--amber);
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:16px;
+}
+.eyebrow::before{content:""; width:18px; height:1px; background:var(--amber);}
+h1,h2,h3{font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em;}
+section{padding:112px 0;}
+@media(max-width:720px){ section{padding:76px 0;} }
+
+/* ---------- HEADER ---------- */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(13,23,32,0.82);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  height:76px;
+}
+.logo{
+  font-family:var(--font-display);
+  font-weight:700; font-size:19px;
+  letter-spacing:-0.01em;
+  display:flex; align-items:center; gap:10px;
+}
+.logo .mark{
+  width:11px; height:11px; border-radius:2px;
+  background:var(--amber);
+  box-shadow:0 0 0 3px var(--amber-dim);
+}
+.logo .sub{font-size:10.5px; color:var(--text-faint); font-family:var(--font-mono); letter-spacing:0.06em; display:block; margin-top:1px;}
+.navlinks{display:flex; align-items:center; gap:36px;}
+.navlinks a{
+  font-size:14.5px; color:var(--text-muted); font-weight:500;
+  transition:color .15s ease; position:relative;
+}
+.navlinks a:hover{color:var(--text);}
+.nav-cta{
+  font-family:var(--font-mono); font-size:13px;
+  border:1px solid var(--line-strong); padding:9px 18px; border-radius:3px;
+  color:var(--text); transition:border-color .15s ease, background .15s ease;
+}
+.nav-cta:hover{border-color:var(--amber); background:var(--amber-dim);}
+.menu-btn{display:none; background:none; border:none; color:var(--text); cursor:pointer;}
+
+@media(max-width:860px){
+  .navlinks{position:fixed; top:76px; left:0; right:0; background:var(--bg-elev); flex-direction:column; align-items:flex-start; padding:24px 28px; gap:20px; border-bottom:1px solid var(--line); transform:translateY(-8px); opacity:0; pointer-events:none; transition:all .2s ease;}
+  .navlinks.open{transform:translateY(0); opacity:1; pointer-events:auto;}
+  .nav-cta{display:none;}
+  .menu-btn{display:block;}
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:168px 0 100px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 900px 500px at 82% -10%, rgba(47,217,196,0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 10% 10%, rgba(255,184,28,0.07), transparent 60%);
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 800px 500px at 70% 0%, black, transparent 70%);
+  opacity:0.5;
+  pointer-events:none;
+}
+.hero-inner{position:relative; display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:end;}
+@media(max-width:900px){ .hero-inner{grid-template-columns:1fr;} }
+
+.hero-tag{
+  font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--teal); display:inline-flex; align-items:center; gap:8px; margin-bottom:22px;
+  border:1px solid rgba(47,217,196,0.3); padding:6px 12px; border-radius:20px; background:var(--teal-dim);
+}
+.hero-tag .dot{width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal);}
+.hero h1{
+  font-size:clamp(38px, 5.4vw, 66px);
+  line-height:1.04;
+  margin-bottom:24px;
+}
+.hero h1 em{font-style:normal; color:var(--amber);}
+.hero p.lead{
+  font-size:17.5px; color:var(--text-muted); max-width:480px; margin-bottom:36px;
+}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px;}
+.btn{
+  font-family:var(--font-mono); font-size:13.5px; font-weight:500;
+  padding:14px 26px; border-radius:3px; display:inline-flex; align-items:center; gap:10px;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn-primary{background:var(--amber); color:#14212B;}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,184,28,0.25);}
+.btn-ghost{border:1px solid var(--line-strong); color:var(--text);}
+.btn-ghost:hover{border-color:var(--text-muted); transform:translateY(-2px);}
+
+.stat-row{display:flex; gap:36px; flex-wrap:wrap;}
+.stat{border-left:2px solid var(--line-strong); padding-left:14px;}
+.stat b{display:block; font-family:var(--font-display); font-size:22px; color:var(--text);}
+.stat span{font-size:12.5px; color:var(--text-faint); font-family:var(--font-mono); letter-spacing:0.03em;}
+
+/* ---------- READOUT PANEL (signature element) ---------- */
+.panel{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:22px 22px 8px;
+  position:relative;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+}
+.panel-head{
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.08em;
+  color:var(--text-faint); text-transform:uppercase; margin-bottom:18px;
+  padding-bottom:14px; border-bottom:1px solid var(--line);
+}
+.panel-head .status{color:var(--teal); display:flex; align-items:center; gap:6px;}
+.panel-head .status .dot{width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal); animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+.readouts{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line);}
+.readout{background:var(--bg-elev); padding:18px 16px;}
+.readout .rlabel{font-family:var(--font-mono); font-size:11px; color:var(--text-faint); letter-spacing:0.06em; margin-bottom:8px;}
+.readout .rval{font-family:var(--font-mono); font-size:28px; font-weight:500; color:var(--text);}
+.readout .rval .unit{font-size:14px; color:var(--text-muted); margin-left:3px;}
+.readout.ok .rval{color:var(--teal);}
+.panel-foot{
+  font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint);
+  padding:14px 2px; letter-spacing:0.04em;
+}
+@media (prefers-reduced-motion: reduce){
+  .panel-head .status .dot{animation:none;}
+}
+
+/* ---------- SERVICES ---------- */
+.section-head{max-width:640px; margin-bottom:56px;}
+.section-head h2{font-size:clamp(28px,3.4vw,40px); margin-bottom:14px;}
+.section-head p{color:var(--text-muted); font-size:16px;}
+
+.services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+@media(max-width:860px){ .services-grid{grid-template-columns:1fr;} }
+.service-card{background:var(--bg-elev); padding:38px 32px; transition:background .2s ease;}
+.service-card:hover{background:var(--bg-elev-2);}
+.gauge{width:52px; height:52px; margin-bottom:26px;}
+.service-card h3{font-size:19px; margin-bottom:12px;}
+.service-card p{color:var(--text-muted); font-size:14.5px;}
+
+/* ---------- PARTNERS ---------- */
+.partners{border-top:1px solid var(--line);}
+.partner-row{
+  display:grid; grid-template-columns:1fr auto auto; gap:24px; align-items:center;
+  padding:26px 0; border-bottom:1px solid var(--line);
+  transition:padding-left .2s ease;
+}
+.partner-row:hover{padding-left:8px;}
+.partner-row:first-child{border-top:1px solid var(--line);}
+.partner-name{font-family:var(--font-display); font-size:22px; font-weight:600;}
+.partner-desc{color:var(--text-faint); font-size:13.5px; font-family:var(--font-mono); display:none;}
+@media(min-width:640px){ .partner-desc{display:block;} }
+.partner-link{
+  font-family:var(--font-mono); font-size:12.5px; color:var(--amber);
+  border:1px solid rgba(255,184,28,0.3); padding:8px 14px; border-radius:3px; white-space:nowrap;
+  transition:background .15s ease;
+}
+.partner-link:hover{background:var(--amber-dim);}
+
+/* ---------- ABOUT / TIMELINE ---------- */
+.about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px;}
+@media(max-width:860px){ .about-grid{grid-template-columns:1fr; gap:40px;} }
+.about-copy p{color:var(--text-muted); margin-bottom:16px; font-size:15.5px;}
+.timeline{border-left:1px solid var(--line-strong); padding-left:32px; display:flex; flex-direction:column; gap:36px;}
+.tl-item{position:relative;}
+.tl-item::before{
+  content:""; position:absolute; left:-38px; top:4px; width:9px; height:9px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--amber);
+}
+.tl-year{font-family:var(--font-mono); color:var(--amber); font-size:14px; letter-spacing:0.04em; margin-bottom:6px;}
+.tl-item h3{font-size:17px; margin-bottom:8px;}
+.tl-item p{color:var(--text-muted); font-size:14.5px;}
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--bg-elev); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+@media(max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+.contact-list{display:flex; flex-direction:column; gap:28px;}
+.contact-item{display:flex; gap:16px;}
+.contact-icon{
+  width:40px; height:40px; border-radius:8px; background:var(--teal-dim); border:1px solid rgba(47,217,196,0.25);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.contact-item h4{font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-faint); margin-bottom:6px;}
+.contact-item p{font-size:15.5px; color:var(--text);}
+.contact-item a:hover{color:var(--teal);}
+
+.contact-form{display:flex; flex-direction:column; gap:14px;}
+.contact-form input, .contact-form textarea{
+  background:var(--bg); border:1px solid var(--line-strong); border-radius:4px; padding:14px 16px;
+  color:var(--text); font-family:var(--font-body); font-size:14.5px; width:100%;
+}
+.contact-form label{font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-faint); margin-bottom:6px; display:block;}
+.contact-form textarea{resize:vertical; min-height:100px;}
+.contact-form .btn-primary{align-self:flex-start; border:none; cursor:pointer; margin-top:6px;}
+
+/* ---------- FOOTER ---------- */
+footer{padding:40px 0;}
+.foot-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+.foot-inner p{color:var(--text-faint); font-size:13px; font-family:var(--font-mono);}
+.foot-links{display:flex; gap:24px;}
+.foot-links a{color:var(--text-faint); font-size:13px;}
+.foot-links a:hover{color:var(--text-muted);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="mark"></span>
+      <span>METROWIDE
+        <span class="sub">COMMODITIES CORP.</span>
+      </span>
+    </a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#services">Services</a>
+      <a href="#partners">Partners</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">+632 8939 3141</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-tag"><span class="dot"></span> Serving industry since 1995</div>
+        <h1>Your partner in <em>industrial safety.</em></h1>
+        <p class="lead">Gas detection, air sampling, and calibration systems supplied and serviced across the Philippines — trusted by industrial and environmental teams for nearly three decades.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Talk to our team →</a>
+          <a href="#services" class="btn btn-ghost">View services</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>1995</b><span>Incorporated in Metro Manila</span></div>
+          <div class="stat"><b>3</b><span>Global equipment partners</span></div>
+          <div class="stat"><b>Nationwide</b><span>Sales & service coverage</span></div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel">
+        <div class="panel-head">
+          <span>MULTI-GAS MONITOR — LIVE READ</span>
+          <span class="status"><span class="dot"></span>NOMINAL</span>
+        </div>
+        <div class="readouts">
+          <div class="readout ok"><div class="rlabel">O₂</div><div class="rval" id="r-o2">20.9<span class="unit">%VOL</span></div></div>
+          <div class="readout ok"><div class="rlabel">LEL</div><div class="rval" id="r-lel">0<span class="unit">%LEL</span></div></div>
+          <div class="readout ok"><div class="rlabel">CO</div><div class="rval" id="r-co">0<span class="unit">PPM</span></div></div>
+          <div class="readout ok"><div class="rlabel">H₂S</div><div class="rval" id="r-h2s">0.0<span class="unit">PPM</span></div></div>
+        </div>
+        <div class="panel-foot">CAL DUE 45D · SN MWC-0192 · FIELD READY</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow">Our Service</div>
+      <div class="section-head">
+        <h2>What do we offer?</h2>
+        <p>Equipment, servicing, and expertise built around one goal — keeping people safe in demanding environments.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <svg class="gauge" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="22" stroke="var(--line-strong)" stroke-width="2"/><path d="M26 26 L26 10" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/><path d="M11 34 A18 18 0 0 1 41 34" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="26" cy="26" r="3" fill="var(--amber)"/></svg>
+          <h3>Gas Detection &amp; Air Sampling</h3>
+          <p>Reliable gas and air monitoring with fixed, portable, and sampling equipment for continuous field coverage.</p>
+        </div>
+        <div class="service-card">
+          <svg class="gauge" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="22" stroke="var(--line-strong)" stroke-width="2"/><path d="M16 26 L23 33 L37 18" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <h3>Servicing &amp; Calibration</h3>
+          <p>Comprehensive maintenance and precise calibration for every unit we supply, so readings stay accurate.</p>
+        </div>
+        <div class="service-card">
+          <svg class="gauge" viewBox="0 0 52 52" fill="none"><path d="M26 8 L42 15 V26 C42 36 35 42 26 45 C17 42 10 36 10 26 V15 Z" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round" fill="none"/><path d="M20 26 L24 31 L33 20" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <h3>Trusted Safety Solutions</h3>
+          <p>Industry-leading products supported by years of applied field expertise and after-sales support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners" class="partners">
+    <div class="wrap">
+      <div class="eyebrow">Our Partners</div>
+      <div class="section-head">
+        <h2>Equipment from names the industry already trusts</h2>
+      </div>
+
+      <div class="partner-row">
+        <div>
+          <div class="partner-name">Honeywell</div>
+          <div class="partner-desc">RAE Systems portable & fixed gas detectors</div>
+        </div>
+        <span></span>
+        <a class="partner-link" href="https://automation.honeywell.com/us/en/products/sensing-solutions/gas-and-flame-detection/portables" target="_blank" rel="noopener">View products ↗</a>
+      </div>
+      <div class="partner-row">
+        <div>
+          <div class="partner-name">SKC Asia</div>
+          <div class="partner-desc">Air sampling pumps & environmental monitoring</div>
+        </div>
+        <span></span>
+        <a class="partner-link" href="https://www.skc-asia.com/products" target="_blank" rel="noopener">View products ↗</a>
+      </div>
+      <div class="partner-row">
+        <div>
+          <div class="partner-name">AMETEK Brookfield</div>
+          <div class="partner-desc">Toxic gas analyzers & process instruments</div>
+        </div>
+        <span></span>
+        <a class="partner-link" href="https://www.brookfieldengineering.com/products/toxic-gas-analyzers" target="_blank" rel="noopener">View products ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">About Us</div>
+        <h2 style="font-size:clamp(28px,3.4vw,40px); margin-bottom:20px;">Trusted service with an affordable price</h2>
+        <div class="about-copy">
+          <p>Metrowide Commodities Corporation has specialized in safety, security, and environmental monitoring equipment for nearly three decades, operating nationwide from its headquarters in Caloocan City.</p>
+          <p>Officially registered with the Philippine SEC and BIR, the company has grown its portfolio from core gas detection and fire protection products into wireless data network and semiconductor test instruments.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1995</div>
+          <h3>Incorporated in Metro Manila</h3>
+          <p>Officially registered with the Philippine Securities and Exchange Commission and the Bureau of Internal Revenue, enabling nationwide operation from Caloocan City.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1997</div>
+          <h3>Specialized in safety instrumentation</h3>
+          <p>Focused the business on safety, security, environmental monitoring, wireless data network instruments, and fire protection products.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Today</div>
+          <h3>Expanded product portfolio</h3>
+          <p>Added semiconductor test instruments to the lineup, further diversifying offerings for industrial clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="eyebrow">Contact Us</div>
+        <h2 style="font-size:clamp(26px,3.2vw,34px); margin-bottom:24px;">Talk to our team</h2>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><h4>Location</h4><p>41 Sikatuna Ave, Caloocan, 1400 Metro Manila</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.2z"/></svg></div>
+            <div><h4>Call us</h4><p><a href="tel:+63289393141">+632 8939 3141</a> · <a href="tel:+639175644046">+63 917 5644046</a></p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg></div>
+            <div><h4>Email</h4><p><a href="mailto:info@metrowide.ph">info@metrowide.ph</a></p></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); this.reset(); alert('Thanks — message noted. (Demo form, not yet connected.)');">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Juan dela Cruz" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@company.com" required>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us what equipment or service you need..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message →</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>© 2026 METROWIDE COMMODITIES CORPORATION</p>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#partners">Partners</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // live readout jitter (signature element)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    const o2 = document.getElementById('r-o2');
+    const lel = document.getElementById('r-lel');
+    const co = document.getElementById('r-co');
+    const h2s = document.getElementById('r-h2s');
+    setInterval(() => {
+      o2.innerHTML = (20.9 + (Math.random()*0.2 - 0.1)).toFixed(1) + '<span class="unit">%VOL</span>';
+      lel.innerHTML = (Math.random() < 0.9 ? 0 : 1) + '<span class="unit">%LEL</span>';
+      co.innerHTML = Math.floor(Math.random()*2) + '<span class="unit">PPM</span>';
+      h2s.innerHTML = (Math.random()*0.1).toFixed(1) + '<span class="unit">PPM</span>';
+    }, 2200);
+  }
+</script>
+
+</body>
+</html>
